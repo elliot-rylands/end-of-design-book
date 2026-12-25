@@ -39,6 +39,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:860px){.hero,.split{grid-template-columns:1fr}.hero{padding-block:48px;gap:10px}.book-stage{padding-top:35px}.tracks{grid-template-columns:1fr;gap:18px}.nav-links{gap:10px}.nav-links a:nth-child(2){display:none}.stats{gap:10px}.stat strong{font-size:26px}section{padding-block:58px}}
 @media(max-width:480px){nav{gap:10px}.wordmark{font-size:14px}.nav-links{font-size:11px}.nav-links a:nth-child(3){display:none}.wrap{padding-inline:6%}.hero{padding-block:50px}.book{width:min(84%,300px)}footer{flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.book{transform:none!important}}
+/* Paperback mock-up: physical thickness, paper block, spine and ground shadow */
+.book-stage{perspective:1400px;isolation:isolate;min-height:570px}
+.book-stage:after{content:"";position:absolute;z-index:-1;bottom:11%;left:50%;width:min(79%,410px);height:46px;transform:translateX(-42%) rotate(-5deg);background:#000;filter:blur(22px);opacity:.95;pointer-events:none}
+.book{width:min(100%,345px);aspect-ratio:.706;transform-style:preserve-3d;transform:rotateY(-21deg) rotateX(4deg) rotateZ(-1.5deg);box-shadow:-2px 2px 2px #1e1e1e,14px 30px 55px #000b;padding:9% 7%;border:1px solid #323232;border-radius:2px 4px 4px 2px;background:linear-gradient(90deg,#090909 0%,#1b1b1b 3%,#050505 7%,#050505 96%,#191919 100%);transition:transform .5s cubic-bezier(.2,.75,.2,1),box-shadow .5s}
+.book:before{content:"";position:absolute;top:1.2%;bottom:1.2%;width:22px;left:100%;transform-origin:left center;transform:rotateY(90deg);background:repeating-linear-gradient(to right,#d5d2c8 0px,#e8e6df 1px,#bcbab4 2px,#f5f1e7 3px);box-shadow:inset 3px 0 4px #0008,inset -3px 0 5px #0004;border-radius:0 2px 2px 0}
+.book:after{content:"";position:absolute;top:0;bottom:0;left:-8px;width:9px;transform-origin:right center;transform:rotateY(-80deg);background:linear-gradient(90deg,#030303,#323232 55%,#050505);border-radius:3px 0 0 3px;box-shadow:-2px 1px 3px #0009}
+.book:hover{transform:rotateY(-12deg) rotateX(2deg) rotateZ(-.5deg) translateY(-9px);box-shadow:8px 40px 68px #000e}
+.cover-title,.cover-branch,.cover-sub,.cover-author{position:relative;z-index:1}
+@media(max-width:860px){.book-stage{min-height:530px}}
+@media(max-width:480px){.book-stage{min-height:475px}.book{width:min(78%,290px)}}
+@media(prefers-reduced-motion:reduce){.book{transform:rotateY(-14deg) rotateX(2deg)!important}}
+
 </style>
 </head>
 <body>
